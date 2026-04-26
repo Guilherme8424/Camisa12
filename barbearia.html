@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Barbearia Camisa 12 Sports - Agendamento Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 30px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #e6b422;
+            font-size: 1.5rem;
+        }
+
+        /* Cards de serviços */
+        .services {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .service-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid #e0e0e0;
+            transition: all 0.2s;
+        }
+
+        .service-card.selected {
+            border-color: #e6b422;
+            background: #fff8e7;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+        }
+
+        .service-name {
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .service-price {
+            color: #e6b422;
+            font-weight: bold;
+        }
+
+        /* Combo */
+        .combo-card {
+            background: linear-gradient(135deg, #fff8e7, #fff4dc);
+            border: 2px solid #e6b422;
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .combo-card.selected {
+            background: #ffe6b3;
+        }
+
+        /* Formulário */
+        .form-card {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            border-color: #e6b422;
+            outline: none;
+        }
+
+        /* Opções de pagamento */
+        .payment-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+
+        .payment-card {
+            flex: 1;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-card.selected {
+            border-color: #e6b422;
+            background: #fff8e7;
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .payment-name {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Campo específico para PIX/Cartão */
+        .payment-detail {
+            margin-top: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .payment-detail.show {
+            display: block;
+        }
+
+        .payment-detail input {
+            margin-top: 8px;
+        }
+
+        .pix-info {
+            background: #e6b42220;
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+
+        .copy-btn {
+            background: #e6b422;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        /* Calendário */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .month-nav {
+            background: #e6b422;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .cal-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cal-day.selected {
+            background: #e6b422;
+            color: white;
+        }
+
+        .cal-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Horários */
+        .hours-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .hour-slot {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        .hour-slot.selected {
+            background: #e6b422;
+            color: white;
+        }
+
+        /* Total */
+        .total-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .total-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e6b422;
+        }
+
+        .btn-agendar {
+            background: #e6b422;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.7rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            color: #e6b422;
+            margin-bottom: 15px;
+        }
+
+        .modal-content .pix-key {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        .modal-close {
+            background: #e6b422;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">⚽✂️</div>
+        <h1>Barbearia Camisa 12 Sports</h1>
+        <p>Corte, barba e estilo para o verdadeiro camisa 12</p>
+    </div>
+
+    <!-- Serviços -->
+    <div class="services">
+        <div class="service-card" data-servico="corte">
+            <div class="service-icon">✂️</div>
+            <div class="service-name">Corte</div>
+            <div class="service-price" id="precoCorte">R$ 35</div>
+        </div>
+        <div class="service-card" data-servico="barba">
+            <div class="service-icon">🧔</div>
+            <div class="service-name">Barba</div>
+            <div class="service-price" id="precoBarba">R$ 25</div>
+        </div>
+    </div>
+
+    <!-- Combo -->
+    <div class="combo-card" id="comboCard">
+        <div>
+            <strong>🏆 COMBO CAMISA 12</strong>
+            <p style="font-size:0.7rem;">Corte + Barba</p>
+        </div>
+        <div class="service-price" id="precoCombo">R$ 55</div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-card">
+        <div class="total-area">
+            <span>💰 VALOR TOTAL</span>
+            <div class="total-value" id="totalValor">R$ 35,00</div>
+        </div>
+
+        <label>👤 Seu nome</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo">
+
+        <label>📞 WhatsApp (com DDD)</label>
+        <input type="tel" id="whats" placeholder="Ex: 5511999999999">
+
+        <!-- Forma de Pagamento -->
+        <label>💳 Forma de Pagamento</label>
+        <div class="payment-options" id="paymentOptions">
+            <div class="payment-card" data-pagamento="pix">
+                <div class="payment-icon">💳</div>
+                <div class="payment-name">PIX</div>
+            </div>
+            <div class="payment-card" data-pagamento="dinheiro">
+                <div class="payment-icon">💰</div>
+                <div class="payment-name">Dinheiro</div>
+            </div>
+            <div class="payment-card" data-pagamento="cartao">
+                <div class="payment-icon">💳</div>
+                <div class="payment-name">Cartão</div>
+            </div>
+        </div>
+
+        <!-- Configurações do dono (colocar sua chave PIX e link do cartão) -->
+        <div style="display: none;" id="configuracoes">
+            <!-- ⚠️ CONFIGURE AQUI SUA CHAVE PIX E LINK DO CARTÃO ⚠️ -->
+            <input type="hidden" id="chavePix" value="seuemail@gmail.com">
+            <input type="hidden" id="linkCartao" value="https://pagseguro.uol.com.br/">
+        </div>
+
+        <label>📅 Data do agendamento</label>
+        <div class="calendar-header">
+            <button class="month-nav" id="prevMonth">◀</button>
+            <span class="month-year" id="monthYear">Janeiro 2025</span>
+            <button class="month-nav" id="nextMonth">▶</button>
+        </div>
+        <div class="weekdays">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+
+        <label>⏰ Horário</label>
+        <div class="hours-grid" id="hoursGrid"></div>
+
+        <label>💬 Observações</label>
+        <textarea id="obs" rows="2" placeholder="Alguma preferência?"></textarea>
+
+        <button class="btn-agendar" id="btnAgendar">📌 CONFIRMAR AGENDAMENTO</button>
+    </div>
+    <footer>Barbearia Camisa 12 Sports • Agendamento via WhatsApp</footer>
+</div>
+
+<!-- Modal para PIX -->
+<div id="pixModal" class="modal">
+    <div class="modal-content">
+        <h3>💳 Pagamento via PIX</h3>
+        <p>Use a chave PIX abaixo para realizar o pagamento:</p>
+        <div class="pix-key" id="pixKeyDisplay"></div>
+        <button class="copy-btn" id="copyPixBtn">📋 Copiar Chave PIX</button>
+        <br>
+        <button class="modal-close" id="closePixModal">✅ Já paguei / Fechar</button>
+    </div>
+</div>
+
+<script>
+    // ========== CONFIGURAÇÕES DO DONO ==========
+    // ⚠️ SUBSTITUA PELOS SEUS DADOS ⚠️
+    const CHAVE_PIX = "seuemail@gmail.com";  // Coloque sua chave PIX (email, celular, CPF ou aleatória)
+    const LINK_CARTAO = "https://pagseguro.uol.com.br/";  // Link para pagamento com cartão (Mercado Pago, PagSeguro, etc)
+    
+    // NÚMERO DO DONO - SUBSTITUA PELO SEU WHATSAPP
+    const DONO_WHATSAPP = "5511999999999";
+    // ==========================================
+
+    // Preços
+    let precos = { corte: 35, barba: 25, combo: 55 };
+    
+    let servicoSelecionado = "corte";
+    let dataSelecionada = null;
+    let horarioSelecionado = null;
+    let pagamentoSelecionado = "pix";
+    let mesAtual = new Date().getMonth();
+    let anoAtual = new Date().getFullYear();
+
+    const horarios = ["09:00", "09:40", "10:20", "11:00", "11:40", "13:00", "13:40", "14:20", "15:00", "15:40", "16:20", "17:00", "17:40", "18:20", "19:00"];
+
+    const pagamentoEmoji = {
+        pix: "💳 PIX",
+        dinheiro: "💰 Dinheiro",
+        cartao: "💳 Cartão"
+    };
+
+    const pagamentoDescricao = {
+        pix: "Pagamento via PIX",
+        dinheiro: "Pagamento em Dinheiro (pagar no local)",
+        cartao: "Pagamento via Cartão (link enviado)"
+    };
+
+    // Carregar preços
+    function carregarPrecos() {
+        const salvos = localStorage.getItem('barbearia_precos');
+        if(salvos) {
+            const p = JSON.parse(salvos);
+            precos.corte = p.corte;
+            precos.barba = p.barba;
+            precos.combo = p.corte + p.barba - 5;
+        }
+        document.getElementById('precoCorte').innerHTML = `R$ ${precos.corte}`;
+        document.getElementById('precoBarba').innerHTML = `R$ ${precos.barba}`;
+        document.getElementById('precoCombo').innerHTML = `R$ ${precos.combo}`;
+        atualizarTotal();
+    }
+
+    function atualizarTotal() {
+        let valor = servicoSelecionado === 'corte' ? precos.corte : (servicoSelecionado === 'barba' ? precos.barba : precos.combo);
+        document.getElementById('totalValor').innerHTML = `R$ ${valor.toFixed(2)}`;
+    }
+
+    // Calendário
+    function gerarCalendario() {
+        const primeiroDia = new Date(anoAtual, mesAtual, 1);
+        const diaInicio = primeiroDia.getDay();
+        const diasNoMes = new Date(anoAtual, mesAtual + 1, 0).getDate();
+        const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        document.getElementById('monthYear').innerHTML = `${meses[mesAtual]} ${anoAtual}`;
+        
+        const hoje = new Date();
+        hoje.setHours(0,0,0,0);
+        
+        let html = '';
+        for(let i = 0; i < diaInicio; i++) html += `<div class="cal-day"></div>`;
+        
+        for(let d = 1; d <= diasNoMes; d++) {
+            const dataObj = new Date(anoAtual, mesAtual, d);
+            const isPassado = dataObj < hoje;
+            const isSelecionado = dataSelecionada === `${anoAtual}-${mesAtual+1}-${d}`;
+            let classe = 'cal-day';
+            if(isPassado) classe += ' disabled';
+            if(isSelecionado) classe += ' selected';
+            html += `<div class="${classe}" data-dia="${d}">${d}</div>`;
+        }
+        document.getElementById('calendarDays').innerHTML = html;
+        
+        document.querySelectorAll('.cal-day:not(.disabled)').forEach(el => {
+            if(el.dataset.dia) {
+                el.onclick = () => {
+                    dataSelecionada = `${anoAtual}-${mesAtual+1}-${el.dataset.dia}`;
+                    document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+                    el.classList.add('selected');
+                };
+            }
+        });
+    }
+
+    function renderizarHorarios() {
+        const container = document.getElementById('hoursGrid');
+        container.innerHTML = '';
+        horarios.forEach(h => {
+            const slot = document.createElement('div');
+            slot.className = 'hour-slot';
+            if(horarioSelecionado === h) slot.classList.add('selected');
+            slot.textContent = h;
+            slot.onclick = () => {
+                horarioSelecionado = h;
+                document.querySelectorAll('.hour-slot').forEach(s => s.classList.remove('selected'));
+                slot.classList.add('selected');
+            };
+            container.appendChild(slot);
+        });
+    }
+
+    // Inicializar opções de pagamento
+    function initPaymentOptions() {
+        document.querySelectorAll('.payment-card').forEach(card => {
+            card.onclick = () => {
+                pagamentoSelecionado = card.dataset.pagamento;
+                document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            };
+        });
+        document.querySelector('.payment-card').classList.add('selected');
+    }
+
+    // Função para abrir modal do PIX
+    function abrirModalPix() {
+        const modal = document.getElementById('pixModal');
+        const pixDisplay = document.getElementById('pixKeyDisplay');
+        pixDisplay.innerHTML = CHAVE_PIX;
+        modal.style.display = 'flex';
+    }
+
+    function fecharModalPix() {
+        document.getElementById('pixModal').style.display = 'none';
+    }
+
+    // Copiar chave PIX
+    document.getElementById('copyPixBtn').onclick = () => {
+        navigator.clipboard.writeText(CHAVE_PIX);
+        alert("✅ Chave PIX copiada para área de transferência!");
+    };
+
+    document.getElementById('closePixModal').onclick = () => {
+        fecharModalPix();
+    };
+
+    // Função para abrir link de pagamento cartão
+    function abrirLinkCartao() {
+        window.open(LINK_CARTAO, '_blank');
+    }
+
+    // Eventos
+    document.getElementById('prevMonth').onclick = () => {
+        if(mesAtual === 0) { mesAtual = 11; anoAtual--; }
+        else mesAtual--;
+        gerarCalendario();
+    };
+    
+    document.getElementById('nextMonth').onclick = () => {
+        if(mesAtual === 11) { mesAtual = 0; anoAtual++; }
+        else mesAtual++;
+        gerarCalendario();
+    };
+
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.onclick = () => {
+            servicoSelecionado = card.dataset.servico;
+            document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            document.getElementById('comboCard').classList.remove('selected');
+            atualizarTotal();
+        };
+    });
+
+    document.getElementById('comboCard').onclick = () => {
+        servicoSelecionado = 'combo';
+        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('comboCard').classList.add('selected');
+        atualizarTotal();
+    };
+
+    document.getElementById('btnAgendar').onclick = async () => {
+        const nome = document.getElementById('nome').value.trim();
+        const whats = document.getElementById('whats').value.trim();
+        const obs = document.getElementById('obs').value;
+        
+        if(!nome || !whats) {
+            alert("⚠️ Preencha nome e WhatsApp!");
+            return;
+        }
+        if(whats.length < 10) {
+            alert("⚠️ WhatsApp inválido! Digite com DDD (ex: 5511999999999)");
+            return;
+        }
+        if(!dataSelecionada) {
+            alert("📅 Selecione uma data!");
+            return;
+        }
+        if(!horarioSelecionado) {
+            alert("⏰ Selecione um horário!");
+            return;
+        }
+        
+        let servicoNome = servicoSelecionado === 'corte' ? '✂️ Corte' : (servicoSelecionado === 'barba' ? '🧔 Barba' : '🏆 Combo Camisa 12');
+        let valor = servicoSelecionado === 'corte' ? precos.corte : (servicoSelecionado === 'barba' ? precos.barba : precos.combo);
+        
+        const dataFormatada = dataSelecionada.split('-').reverse().join('/');
+        const pagamentoTexto = pagamentoEmoji[pagamentoSelecionado];
+        
+        // Se for PIX, mostra o modal
+        if(pagamentoSelecionado === 'pix') {
+            abrirModalPix();
+        }
+        
+        // Se for Cartão, abre o link
+        if(pagamentoSelecionado === 'cartao') {
+            abrirLinkCartao();
+        }
+        
+        const pedido = {
+            id: Date.now(),
+            nome, 
+            whats, 
+            servico: servicoSelecionado,
+            servicoNome, 
+            valor, 
+            data: dataSelecionada,
+            dataFormatada, 
+            horario: horarioSelecionado, 
+            pagamento: pagamentoSelecionado,
+            pagamentoTexto,
+            obs, 
+            status: 'pendente'
+        };
+        
+        let pedidos = JSON.parse(localStorage.getItem('barbearia_pedidos') || '[]');
+        pedidos.unshift(pedido);
+        localStorage.setItem('barbearia_pedidos', JSON.stringify(pedidos));
+        
+        // Mensagem para o dono
+        let msgDono = `🆕 *NOVO PEDIDO - Barbearia Camisa 12 Sports*\n\n` +
+            `👤 Cliente: ${nome}\n` +
+            `📞 WhatsApp: ${whats}\n` +
+            `✂️ Serviço: ${servicoNome}\n` +
+            `💰 Valor: R$ ${valor.toFixed(2)}\n` +
+            `💳 Pagamento: ${pagamentoTexto}\n` +
+            `📅 Data: ${dataFormatada}\n` +
+            `⏰ Horário: ${horarioSelecionado}\n` +
+            `💬 Obs: ${obs || 'Nenhuma'}\n\n` +
+            `✅ Aguardando confirmação.`;
+        
+        // Adicionar informações extras se for PIX ou Cartão
+        if(pagamentoSelecionado === 'pix') {
+            msgDono += `\n\n💰 *PAGAMENTO PIX*\nChave PIX: ${CHAVE_PIX}\nCliente deverá enviar comprovante.`;
+        } else if(pagamentoSelecionado === 'cartao') {
+            msgDono += `\n\n💳 *PAGAMENTO CARTÃO*\nLink de pagamento: ${LINK_CARTAO}\nCliente realizará pagamento online.`;
+        }
+        
+        window.open(`https://wa.me/${DONO_WHATSAPP}?text=${encodeURIComponent(msgDono)}`, '_blank');
+        
+        let msgCliente = `✅ AGENDAMENTO REALIZADO!\n\n${servicoNome}\n📅 ${dataFormatada} às ${horarioSelecionado}\n💰 R$ ${valor.toFixed(2)}\n💳 Pagamento: ${pagamentoTexto}\n\n📱 O pedido foi enviado para a barbearia.`;
+        
+        if(pagamentoSelecionado === 'pix') {
+            msgCliente += `\n\n💰 *PAGAMENTO PIX*\nChave: ${CHAVE_PIX}\nEnvie o comprovante pelo WhatsApp.`;
+        } else if(pagamentoSelecionado === 'cartao') {
+            msgCliente += `\n\n💳 *PAGAMENTO CARTÃO*\nLink para pagamento: ${LINK_CARTAO}`;
+        }
+        
+        alert(msgCliente);
+        
+        // Limpar campos
+        document.getElementById('nome').value = '';
+        document.getElementById('whats').value = '';
+        document.getElementById('obs').value = '';
+        horarioSelecionado = null;
+        dataSelecionada = null;
+        
+        document.querySelectorAll('.cal-day.selected').forEach(d => d.classList.remove('selected'));
+        document.querySelectorAll('.hour-slot.selected').forEach(s => s.classList.remove('selected'));
+        
+        renderizarHorarios();
+    };
+
+    // Inicializar
+    carregarPrecos();
+    gerarCalendario();
+    renderizarHorarios();
+    initPaymentOptions();
+    document.querySelector('.service-card').classList.add('selected');
+</script>
+</body>
+</html>
